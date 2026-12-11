@@ -9,7 +9,7 @@ interface Props { lang: Lang }
 
 const { lang } = Astro.props;
 const d = home[lang].diagram;
-const services = ['WireGuard', 'AdGuard Home', 'NPMplus', 'Nextcloud', 'Zabbix', d.panel, 'Jellyfin', 'Uptime Kuma'];
+const services = ['WireGuard', 'AdGuard Home', 'NPMplus', 'Nextcloud', 'Zabbix', d.panel, 'Jellyfin'];
 ---
 
 <figure class="hd">
@@ -63,11 +63,14 @@ const services = ['WireGuard', 'AdGuard Home', 'NPMplus', 'Nextcloud', 'Zabbix',
       <text class="t" x="200" y="277" text-anchor="middle">{d.host[0]}</text>
       <text class="s" x="200" y="294" text-anchor="middle">{d.host[1]}</text>
       {services.map((name, i) => {
+        // Con un número impar, el último ocupa la fila entera
+        const wide = services.length % 2 === 1 && i === services.length - 1;
         const x = i % 2 === 0 ? 32 : 208;
         const y = 312 + Math.floor(i / 2) * 38;
+        const w = wide ? 336 : 160;
         return (
           <g class:list={['svc', { vpn: name === 'WireGuard' }]}>
-            <rect x={x} y={y} width="160" height="30" rx="7" />
+            <rect x={x} y={y} width={w} height="30" rx="7" />
             <circle class="led" cx={x + 15} cy={y + 15} r="3.5" />
             <text class="n" x={x + 27} y={y + 19.8}>{name}</text>
           </g>
