@@ -148,7 +148,7 @@ export const home = {
         { title: 'Redes', text: 'Switches HP ProCurve y Aruba 6200M, gestión centralizada con HPE Aruba Central, routers MikroTik y segmentación con VLAN.' },
         { title: 'Sistemas y nube', text: 'Windows y Linux, Active Directory híbrido, Exchange Online, licencias de Microsoft 365 y máquinas virtuales en Azure.' },
         { title: 'Virtualización y copias', text: 'VMware vSphere, Proxmox VE con contenedores LXC, Veeam Backup & Replication y Acronis.' },
-        { title: 'Monitorización e inventario', text: 'Checkmk y OCS Inventory; en el homelab, Uptime Kuma, Healthchecks.io y un panel propio.' },
+        { title: 'Monitorización e inventario', text: 'Checkmk y OCS Inventory; en el homelab, Zabbix, Uptime Kuma, Healthchecks.io y un panel propio.' },
         { title: 'Telefonía IP', text: 'Centralita 3CX (VoIP/SIP), terminales Grandstream y Yealink, teléfonos de conferencia y videoporteros.' },
         { title: 'Scripting y otros', text: 'Bash, PowerShell y SQL; Velneo (ERP).' },
       ],
@@ -156,7 +156,7 @@ export const home = {
     homelab: {
       title: 'El homelab',
       text: 'Un Intel NUC con Proxmox VE donde pruebo lo que luego aplico en el trabajo. Cada servicio corre en su contenedor LXC y solo se alcanza desde casa o por WireGuard: el único puerto abierto en el router es el de la VPN. Copia diaria de todo a un SSD externo, alertas a Telegram y un latido hacia fuera por si el servidor deja de responder.',
-      stack: ['Proxmox VE', 'LXC', 'WireGuard', 'AdGuard Home', 'NPMplus', 'Nextcloud', 'Jellyfin', 'Uptime Kuma', 'FastAPI', 'HTMX', 'Healthchecks.io', 'Lynis', 'Cloudflare'],
+      stack: ['Proxmox VE', 'LXC', 'WireGuard', 'AdGuard Home', 'NPMplus', 'Nextcloud', 'Jellyfin', 'Zabbix', 'Uptime Kuma', 'FastAPI', 'HTMX', 'Healthchecks.io', 'Lynis', 'Cloudflare'],
       link: { text: 'Ficha técnica y servicios del homelab', href: '/homelab/' },
     },
     projects: {
@@ -346,7 +346,7 @@ export const home = {
         { title: 'Networking', text: 'HP ProCurve and Aruba 6200M switches, centralised management with HPE Aruba Central, MikroTik routers and VLAN segmentation.' },
         { title: 'Systems & cloud', text: 'Windows and Linux, hybrid Active Directory, Exchange Online, Microsoft 365 licensing and Azure virtual machines.' },
         { title: 'Virtualisation & backups', text: 'VMware vSphere, Proxmox VE with LXC containers, Veeam Backup & Replication and Acronis.' },
-        { title: 'Monitoring & inventory', text: 'Checkmk and OCS Inventory; in the homelab, Uptime Kuma, Healthchecks.io and a custom dashboard.' },
+        { title: 'Monitoring & inventory', text: 'Checkmk and OCS Inventory; in the homelab, Zabbix, Uptime Kuma, Healthchecks.io and a custom dashboard.' },
         { title: 'IP telephony', text: '3CX PBX (VoIP/SIP), Grandstream and Yealink handsets, conference phones and video door entry systems.' },
         { title: 'Scripting & other', text: 'Bash, PowerShell and SQL; Velneo (ERP).' },
       ],
@@ -354,7 +354,7 @@ export const home = {
     homelab: {
       title: 'The homelab',
       text: 'An Intel NUC running Proxmox VE where I try out what I later apply at work. Each service runs in its own LXC container and can only be reached from home or over WireGuard: the VPN is the only port open on the router. Daily backups of everything to an external SSD, Telegram alerts and an outbound heartbeat in case the server stops responding.',
-      stack: ['Proxmox VE', 'LXC', 'WireGuard', 'AdGuard Home', 'NPMplus', 'Nextcloud', 'Jellyfin', 'Uptime Kuma', 'FastAPI', 'HTMX', 'Healthchecks.io', 'Lynis', 'Cloudflare'],
+      stack: ['Proxmox VE', 'LXC', 'WireGuard', 'AdGuard Home', 'NPMplus', 'Nextcloud', 'Jellyfin', 'Zabbix', 'Uptime Kuma', 'FastAPI', 'HTMX', 'Healthchecks.io', 'Lynis', 'Cloudflare'],
       link: { text: 'Homelab spec sheet and services', href: '/en/homelab/' },
     },
     projects: {
@@ -523,7 +523,8 @@ export const homelabPage = {
       ] },
       { name: 'Vigilancia y gestión', items: [
         { name: 'Panel propio', text: 'Hecho en Python: estado, copias, registros y tareas de todo el homelab en una pantalla.', href: 'https://blog.jelopez.link/blog/panel-homelab-propio/' },
-        { name: 'Uptime Kuma', text: 'Comprueba cada servicio y avisa por Telegram si algo deja de responder.', href: 'https://blog.jelopez.link/blog/uptime-kuma-telegram/' },
+        { name: 'Zabbix', text: 'Monitorización principal: agentes con alta automática, Proxmox leído por API, dashboard propio y avisos por Telegram.', href: 'https://blog.jelopez.link/blog/zabbix-monitorizacion-homelab/' },
+        { name: 'Uptime Kuma', text: 'Chequeos sencillos de disponibilidad que todavía usa el panel propio.', href: 'https://blog.jelopez.link/blog/uptime-kuma-telegram/' },
         { name: 'Healthchecks.io', text: 'Vigilancia desde fuera: si el servidor deja de mandar su latido, llega un aviso.', href: 'https://blog.jelopez.link/blog/homelab-esquemas-red/' },
       ] },
     ],
@@ -581,7 +582,8 @@ export const homelabPage = {
       ] },
       { name: 'Monitoring & management', items: [
         { name: 'Custom dashboard', text: 'Built in Python: status, backups, logs and tasks for the whole homelab on one screen.', href: 'https://blog.jelopez.link/blog/panel-homelab-propio/' },
-        { name: 'Uptime Kuma', text: 'Checks every service and alerts on Telegram if something stops responding.', href: 'https://blog.jelopez.link/blog/uptime-kuma-telegram/' },
+        { name: 'Zabbix', text: 'Main monitoring: auto-registered agents, Proxmox read through its API, a custom dashboard and Telegram alerts.', href: 'https://blog.jelopez.link/blog/zabbix-monitorizacion-homelab/' },
+        { name: 'Uptime Kuma', text: 'Simple availability checks still used by the custom dashboard.', href: 'https://blog.jelopez.link/blog/uptime-kuma-telegram/' },
         { name: 'Healthchecks.io', text: 'Monitoring from outside: if the server stops sending its heartbeat, an alert goes out.', href: 'https://blog.jelopez.link/blog/homelab-esquemas-red/' },
       ] },
     ],
