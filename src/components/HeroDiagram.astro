@@ -9,7 +9,7 @@ interface Props { lang: Lang }
 
 const { lang } = Astro.props;
 const d = home[lang].diagram;
-const services = ['WireGuard', 'AdGuard Home', 'NPMplus', 'Nextcloud', 'Zabbix', d.panel, 'Jellyfin'];
+const services = ['Tailscale', 'AdGuard Home', 'NPMplus', 'Nextcloud', 'Zabbix', d.panel, 'Jellyfin'];
 ---
 
 <figure class="hd">
@@ -69,7 +69,7 @@ const services = ['WireGuard', 'AdGuard Home', 'NPMplus', 'Nextcloud', 'Zabbix',
         const y = 312 + Math.floor(i / 2) * 38;
         const w = wide ? 336 : 160;
         return (
-          <g class:list={['svc', { vpn: name === 'WireGuard' }]}>
+          <g class:list={['svc', { vpn: name === 'Tailscale' }]}>
             <rect x={x} y={y} width={w} height="30" rx="7" />
             <circle class="led" cx={x + 15} cy={y + 15} r="3.5" />
             <text class="n" x={x + 27} y={y + 19.8}>{name}</text>
@@ -147,7 +147,7 @@ const services = ['WireGuard', 'AdGuard Home', 'NPMplus', 'Nextcloud', 'Zabbix',
     .pkt-vpn { animation: go-down 6s cubic-bezier(0.45, 0, 0.25, 1) 2.7s infinite; }
     .pkt-beat { animation: go-up 6s cubic-bezier(0.45, 0, 0.25, 1) 4.1s infinite; }
 
-    /* El LED de WireGuard parpadea cuando llega el paquete de la VPN */
+    /* El LED de Tailscale parpadea cuando llega el paquete de la VPN */
     .svc.vpn .led { animation: blink 6s linear 2.7s infinite; transform-box: fill-box; transform-origin: center; }
   }
 

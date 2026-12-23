@@ -59,12 +59,12 @@ export const home = {
     cta: { contact: 'Contactar', blog: 'Leer el blog', cv: 'Descargar CV' },
     diagram: {
       title: 'Esquema del homelab',
-      desc: 'Tres caminos que no se mezclan. Quien visita la web llega a Cloudflare, donde se sirven la web y el blog. Yo entro desde fuera por la VPN WireGuard, el único puerto abierto del router. El servidor Proxmox solo sale a Internet para enviar un latido a un servicio de vigilancia externa.',
+      desc: 'Tres caminos que no se mezclan. Quien visita la web llega a Cloudflare, donde se sirven la web y el blog. Yo entro desde fuera por una VPN de Tailscale que sale desde el propio servidor, así que el router no tiene ningún puerto abierto. El servidor Proxmox solo sale a Internet para enviar un latido a un servicio de vigilancia externa.',
       visitor: ['Visitante', 'lee la web y el blog'],
       cloudflare: ['Cloudflare', 'aloja la web y el blog'],
-      me: ['Yo, fuera de casa', 'app de WireGuard'],
+      me: ['Yo, fuera de casa', 'app de Tailscale'],
       watch: ['Vigilancia externa', 'avisa si el latido falta'],
-      router: ['Router de casa', 'un solo puerto abierto: la VPN'],
+      router: ['Router de casa', 'ningún puerto abierto'],
       host: ['Proxmox VE', 'Intel NUC · contenedores LXC'],
       panel: 'Panel propio',
       vpn: 'VPN cifrada',
@@ -155,8 +155,8 @@ export const home = {
     },
     homelab: {
       title: 'El homelab',
-      text: 'Un Intel NUC con Proxmox VE donde pruebo lo que luego aplico en el trabajo. Cada servicio corre en su contenedor LXC y solo se alcanza desde casa o por WireGuard: el único puerto abierto en el router es el de la VPN. Copia diaria de todo a un SSD externo, alertas a Telegram y un latido hacia fuera por si el servidor deja de responder.',
-      stack: ['Proxmox VE', 'LXC', 'WireGuard', 'AdGuard Home', 'NPMplus', 'Nextcloud', 'Jellyfin', 'Zabbix', 'FastAPI', 'HTMX', 'Healthchecks.io', 'Lynis', 'Cloudflare'],
+      text: 'Un Intel NUC con Proxmox VE donde pruebo lo que luego aplico en el trabajo. Cada servicio corre en su contenedor LXC y solo se alcanza desde casa o por la VPN de Tailscale, que sale desde dentro: el router no tiene ningún puerto abierto. Copia diaria de todo a un SSD externo, alertas a Telegram y un latido hacia fuera por si el servidor deja de responder.',
+      stack: ['Proxmox VE', 'LXC', 'Tailscale', 'AdGuard Home', 'NPMplus', 'Nextcloud', 'Jellyfin', 'Zabbix', 'FastAPI', 'HTMX', 'Healthchecks.io', 'Lynis', 'Cloudflare'],
       link: { text: 'Ficha técnica y servicios del homelab', href: '/homelab/' },
     },
     projects: {
@@ -201,11 +201,11 @@ export const home = {
           link: 'Monitorización con Zabbix',
         },
         {
-          title: 'Acceso remoto con un solo puerto abierto',
+          title: 'Acceso remoto sin puertos abiertos',
           problem: 'Publicar servicios con redirección de puertos dejaba la red de casa expuesta a Internet.',
-          solution: 'VPN WireGuard como única entrada, DNS interno con AdGuard Home y proxy inverso con certificados de Let’s Encrypt por DNS challenge.',
-          result: 'El router solo tiene abierto el puerto de la VPN. Los paneles internos no se ven desde fuera, pero funcionan con HTTPS válido.',
-          tags: ['WireGuard', 'AdGuard Home', 'NPMplus', 'Let’s Encrypt'],
+          solution: 'Primero WireGuard con un único puerto abierto; tras pasar a una línea con CG-NAT, Tailscale en un contenedor que solo anuncia la red de casa. DNS interno con AdGuard Home y proxy inverso con certificados de Let’s Encrypt por DNS challenge.',
+          result: 'El router no tiene ningún puerto abierto. Los paneles internos no se ven desde fuera, pero funcionan con HTTPS válido desde el móvil o el portátil.',
+          tags: ['Tailscale', 'WireGuard', 'AdGuard Home', 'NPMplus'],
           href: 'https://blog.jelopez.link/blog/homelab-esquemas-red/',
           link: 'Ver los esquemas de red',
         },
@@ -257,12 +257,12 @@ export const home = {
     cta: { contact: 'Get in touch', blog: 'Read the blog', cv: 'Download CV' },
     diagram: {
       title: 'Homelab diagram',
-      desc: 'Three paths that never mix. Visitors reach Cloudflare, which serves the website and the blog. I connect from outside through the WireGuard VPN, the only port open on the router. The Proxmox server only reaches out to the Internet to send a heartbeat to an external monitoring service.',
+      desc: 'Three paths that never mix. Visitors reach Cloudflare, which serves the website and the blog. I connect from outside through a Tailscale VPN that the server itself dials out to, so the router has no open ports at all. The Proxmox server only reaches out to the Internet to send a heartbeat to an external monitoring service.',
       visitor: ['Visitor', 'reads the site and blog'],
       cloudflare: ['Cloudflare', 'hosts the site and blog'],
-      me: ['Me, away from home', 'WireGuard app'],
+      me: ['Me, away from home', 'Tailscale app'],
       watch: ['External monitoring', 'alerts if pings stop'],
-      router: ['Home router', 'one open port: the VPN'],
+      router: ['Home router', 'no open ports'],
       host: ['Proxmox VE', 'Intel NUC · LXC containers'],
       panel: 'Custom panel',
       vpn: 'encrypted VPN',
@@ -353,8 +353,8 @@ export const home = {
     },
     homelab: {
       title: 'The homelab',
-      text: 'An Intel NUC running Proxmox VE where I try out what I later apply at work. Each service runs in its own LXC container and can only be reached from home or over WireGuard: the VPN is the only port open on the router. Daily backups of everything to an external SSD, Telegram alerts and an outbound heartbeat in case the server stops responding.',
-      stack: ['Proxmox VE', 'LXC', 'WireGuard', 'AdGuard Home', 'NPMplus', 'Nextcloud', 'Jellyfin', 'Zabbix', 'FastAPI', 'HTMX', 'Healthchecks.io', 'Lynis', 'Cloudflare'],
+      text: 'An Intel NUC running Proxmox VE where I try out what I later apply at work. Each service runs in its own LXC container and can only be reached from home or over a Tailscale VPN that dials out from inside: the router has no open ports. Daily backups of everything to an external SSD, Telegram alerts and an outbound heartbeat in case the server stops responding.',
+      stack: ['Proxmox VE', 'LXC', 'Tailscale', 'AdGuard Home', 'NPMplus', 'Nextcloud', 'Jellyfin', 'Zabbix', 'FastAPI', 'HTMX', 'Healthchecks.io', 'Lynis', 'Cloudflare'],
       link: { text: 'Homelab spec sheet and services', href: '/en/homelab/' },
     },
     projects: {
@@ -399,11 +399,11 @@ export const home = {
           link: 'Monitoring with Zabbix',
         },
         {
-          title: 'Remote access with a single open port',
+          title: 'Remote access with no open ports',
           problem: 'Publishing services through port forwarding left the home network exposed to the Internet.',
-          solution: 'A WireGuard VPN as the only way in, internal DNS with AdGuard Home and a reverse proxy with Let’s Encrypt certificates via DNS challenge.',
-          result: 'The router only exposes the VPN port. Internal dashboards are invisible from outside yet use valid HTTPS.',
-          tags: ['WireGuard', 'AdGuard Home', 'NPMplus', 'Let’s Encrypt'],
+          solution: 'First WireGuard with a single open port; after moving to a CG-NAT line, Tailscale in a container that only advertises the home network. Internal DNS with AdGuard Home and a reverse proxy with Let’s Encrypt certificates via DNS challenge.',
+          result: 'The router has no open ports. Internal dashboards are invisible from outside yet use valid HTTPS from my phone or laptop.',
+          tags: ['Tailscale', 'WireGuard', 'AdGuard Home', 'NPMplus'],
           href: 'https://blog.jelopez.link/blog/homelab-esquemas-red/',
           link: 'See the network diagrams',
         },
@@ -494,7 +494,7 @@ export const cvPage = {
 export const homelabPage = {
   es: {
     title: 'El homelab · Juan Enrique López',
-    description: 'Ficha técnica del homelab de Juan Enrique López: un Intel NUC con Proxmox VE, servicios en contenedores LXC, un único puerto abierto, copias diarias y vigilancia externa.',
+    description: 'Ficha técnica del homelab de Juan Enrique López: un Intel NUC con Proxmox VE, servicios en contenedores LXC, ningún puerto abierto, copias diarias y vigilancia externa.',
     heading: 'El homelab',
     sub: 'Donde pruebo lo que luego aplico en el trabajo. Un equipo pequeño, bien vigilado y documentado de principio a fin.',
     nav: { hardware: 'Equipo', services: 'Servicios', security: 'Seguridad', backups: 'Copias' },
@@ -513,7 +513,7 @@ export const homelabPage = {
     servicesIntro: 'Cada uno en su contenedor, con su copia diaria y su artículo en el blog.',
     groups: [
       { name: 'Red y acceso', items: [
-        { name: 'WireGuard', text: 'VPN para entrar desde fuera. Es el único puerto abierto en el router.', href: 'https://blog.jelopez.link/blog/wireguard-acceso-remoto/' },
+        { name: 'Tailscale', text: 'VPN para entrar desde fuera y salir a Internet por casa. Sale desde el servidor, así que no abre puertos en el router.', href: 'https://blog.jelopez.link/blog/tailscale-acceso-remoto-cg-nat/' },
         { name: 'AdGuard Home', text: 'DNS de toda la casa, con bloqueo de publicidad y nombres internos.', href: 'https://blog.jelopez.link/blog/adguard-home-dns/' },
         { name: 'NPMplus', text: 'Proxy inverso con certificados válidos de Let’s Encrypt para los servicios internos.', href: 'https://blog.jelopez.link/blog/npmplus-reverse-proxy/' },
       ] },
@@ -529,7 +529,7 @@ export const homelabPage = {
     ],
     securityTitle: 'Seguridad',
     security: [
-      'Un solo puerto abierto en el router, el de la VPN. Ningún panel de administración se ve desde Internet.',
+      'Ningún puerto abierto en el router: la VPN sale desde dentro. Ningún panel de administración se ve desde Internet.',
       'Cortafuegos de Proxmox que solo admite la red de casa para la administración.',
       'Segundo factor (TOTP) en Proxmox, Nextcloud y el panel propio.',
       'SSH solo con claves, sin acceso de root por contraseña, y fail2ban donde hay algo expuesto.',
@@ -552,7 +552,7 @@ export const homelabPage = {
   },
   en: {
     title: 'The homelab · Juan Enrique López',
-    description: 'Spec sheet of Juan Enrique López’s homelab: an Intel NUC running Proxmox VE, services in LXC containers, a single open port, daily backups and external monitoring.',
+    description: 'Spec sheet of Juan Enrique López’s homelab: an Intel NUC running Proxmox VE, services in LXC containers, no open ports, daily backups and external monitoring.',
     heading: 'The homelab',
     sub: 'Where I try out what I later apply at work. A small machine, closely monitored and documented end to end.',
     nav: { hardware: 'Hardware', services: 'Services', security: 'Security', backups: 'Backups' },
@@ -571,7 +571,7 @@ export const homelabPage = {
     servicesIntro: 'Each one in its own container, with a daily backup and a write-up on the blog (in Spanish).',
     groups: [
       { name: 'Network & access', items: [
-        { name: 'WireGuard', text: 'VPN to get in from outside. It is the only port open on the router.', href: 'https://blog.jelopez.link/blog/wireguard-acceso-remoto/' },
+        { name: 'Tailscale', text: 'VPN to get in from outside and browse through home. It dials out from the server, so no ports are open on the router.', href: 'https://blog.jelopez.link/blog/tailscale-acceso-remoto-cg-nat/' },
         { name: 'AdGuard Home', text: 'DNS for the whole house, with ad blocking and internal names.', href: 'https://blog.jelopez.link/blog/adguard-home-dns/' },
         { name: 'NPMplus', text: 'Reverse proxy with valid Let’s Encrypt certificates for internal services.', href: 'https://blog.jelopez.link/blog/npmplus-reverse-proxy/' },
       ] },
@@ -587,7 +587,7 @@ export const homelabPage = {
     ],
     securityTitle: 'Security',
     security: [
-      'A single open port on the router: the VPN. No admin interface is reachable from the Internet.',
+      'No open ports on the router: the VPN dials out from inside. No admin interface is reachable from the Internet.',
       'Proxmox firewall that only allows the home network for administration.',
       'Second factor (TOTP) on Proxmox, Nextcloud and the custom dashboard.',
       'Key-only SSH, no root password logins, and fail2ban wherever something is exposed.',
