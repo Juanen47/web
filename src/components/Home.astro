@@ -18,13 +18,19 @@ const jsonLd = {
   inLanguage: lang,
   mainEntity: {
     '@type': 'Person',
+    // Mismo @id que usa el blog como autor, para que los buscadores vean una sola persona.
+    '@id': `${SITE.url}/#person`,
     name: SITE.name,
     url: SITE.url,
     image: `${SITE.url}/og.png`,
     jobTitle: lang === 'es' ? 'Administrador de Sistemas y Redes' : 'Systems and Network Administrator',
     address: { '@type': 'PostalAddress', addressLocality: 'Albacete', addressCountry: 'ES' },
     alumniOf: { '@type': 'EducationalOrganization', name: 'IES Leonardo Da Vinci' },
-    knowsAbout: ['Ciberseguridad', 'Microsoft Defender', 'Microsoft Entra ID', 'Microsoft 365', 'SonicWall', 'Fortinet', 'MikroTik', 'Aruba', 'VMware vSphere', 'Proxmox VE', 'Microsoft Azure', 'Veeam', '3CX', 'VoIP', 'Active Directory', 'Checkmk', 'VLAN', 'IPsec', 'WireGuard', 'PowerShell', 'Bash'],
+    hasCredential: [
+      { '@type': 'EducationalOccupationalCredential', credentialCategory: 'degree', name: lang === 'es' ? 'Técnico Superior en Administración de Sistemas Informáticos en Red (ASIR)' : 'Higher National Diploma in Networked Systems Administration (ASIR)' },
+      { '@type': 'EducationalOccupationalCredential', credentialCategory: 'certificate', name: lang === 'es' ? 'Curso de especialización en Ciberseguridad en Entornos de las Tecnologías de la Información' : 'Specialisation course in IT Cybersecurity' },
+    ],
+    knowsAbout: ['Ciberseguridad', 'Microsoft Defender', 'Microsoft Entra ID', 'Microsoft 365', 'SonicWall', 'Fortinet', 'MikroTik', 'Aruba', 'VMware vSphere', 'Proxmox VE', 'Microsoft Azure', 'Veeam', '3CX', 'VoIP', 'Active Directory', 'Checkmk', 'VLAN', 'IPsec', 'WireGuard', 'Tailscale', 'Zabbix', 'Linux', 'Go', 'Python', 'PowerShell', 'Bash'],
     knowsLanguage: ['es', 'en'],
     sameAs: [SITE.github, SITE.linkedin, SITE.blog],
   },

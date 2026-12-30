@@ -15,7 +15,12 @@ const jsonLd = {
   description: t.description,
   inLanguage: lang,
   url: new URL(routes.homelab[lang], SITE.url).href,
-  author: { '@type': 'Person', name: SITE.name, url: SITE.url },
+  author: { '@id': `${SITE.url}/#person` },
+  about: {
+    '@type': 'ItemList',
+    name: t.logTitle,
+    itemListElement: t.log.map((e, i) => ({ '@type': 'ListItem', position: i + 1, name: e.text, url: e.href })),
+  },
 };
 ---
 
@@ -25,6 +30,7 @@ const jsonLd = {
     <li><a href="#servicios">{t.nav.services}</a></li>
     <li class="hide-sm"><a href="#seguridad">{t.nav.security}</a></li>
     <li class="hide-sm"><a href="#copias">{t.nav.backups}</a></li>
+    <li class="hide-xs"><a href="#bitacora">{t.nav.log}</a></li>
   </Fragment>
 
   <div class="wrap">
@@ -85,8 +91,25 @@ const jsonLd = {
         <ul class="checks">
           {t.backups.map((x) => <li>{x}</li>)}
         </ul>
-        <h3 class="subhead">{t.nextTitle}</h3>
-        <p class="lede">{t.next}</p>
+      </div>
+    </section>
+
+    <section id="bitacora" class="block" aria-labelledby="log-title">
+      <h2 class="block-title" id="log-title">{t.logTitle}</h2>
+      <div class="block-body">
+        <p class="lede">{t.logIntro}</p>
+        <ol class="timeline">
+          <li class="timeline-next">
+            <span class="timeline-date">{t.nextTitle}</span>
+            <p>{t.next}</p>
+          </li>
+          {t.log.map((e) => (
+            <li>
+              <time class="timeline-date" datetime={e.date}>{e.label}</time>
+              <a href={e.href}>{e.text}</a>
+            </li>
+          ))}
+        </ol>
         <a class="more-link" href={t.blogHref}>{t.blogLink}</a>
       </div>
     </section>

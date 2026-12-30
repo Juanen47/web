@@ -1,0 +1,21 @@
+# Juan Enrique López Monteagudo · Administrador de Sistemas y Redes
+
+> Portafolio de un administrador de sistemas y redes especializado en ciberseguridad, en Albacete (España). Disponible para incorporación inmediata: Albacete presencial o híbrido, localidades cercanas o remoto.
+
+Sitio bilingüe (español en /, inglés en /en/). Estático, sin cookies, sin analítica y sin JavaScript.
+
+## Páginas
+
+- [Inicio y experiencia](https://jelopez.link/): perfil, experiencia, competencias, proyectos y contacto.
+- [CV](https://jelopez.link/cv/): currículum completo, también en PDF.
+- [El homelab](https://jelopez.link/homelab/): ficha técnica, servicios, seguridad, copias y bitácora de cambios.
+- [Cómo está hecha esta web](https://jelopez.link/este-sitio/): Astro estático, CSP estricta y configuración del dominio.
+- [English home](https://jelopez.link/en/)
+- [English CV](https://jelopez.link/en/cv/)
+
+## En otros sitios
+
+- [Blog técnico](https://blog.jelopez.link/): guías del homelab con la configuración real (índice: https://blog.jelopez.link/llms.txt).
+- [segwatch](https://github.com/Juanen47/segwatch): herramienta open source en Go para vigilar la segmentación de red.
+- [GitHub](https://github.com/Juanen47)
+- [LinkedIn](https://www.linkedin.com/in/juanen-lopez-monteagudo/)
